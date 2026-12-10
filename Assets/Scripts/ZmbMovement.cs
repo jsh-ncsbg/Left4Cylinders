@@ -14,7 +14,6 @@ public class ZmbMovement : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!agent.isOnNavMesh)
@@ -28,5 +27,10 @@ public class ZmbMovement : MonoBehaviour
         {
             agent.ResetPath();
         }
+    }
+
+    public void SetTarget(Transform target)
+    {
+        this.target = target;
     }
 }

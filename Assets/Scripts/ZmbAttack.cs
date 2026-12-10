@@ -36,4 +36,9 @@ public class ZombieAttack : MonoBehaviour
 
         nextAttackTime = Time.time + 1f / attackRate;
     }
+
+    public void SetTarget(Health target)
+    {
+        this.target = target;
+    }
 }
