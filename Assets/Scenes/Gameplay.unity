@@ -7944,7 +7944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   bulletPrefab: {fileID: 1786020134786421157, guid: 14d1d4a406d72034fa4073eb2dfa726b, type: 3}
   firePoint: {fileID: 833196037}
-  bulletSpeed: 25
+  bulletSpeed: 50
   isAutomatic: 0
   fireRate: 5
   damage: 25
