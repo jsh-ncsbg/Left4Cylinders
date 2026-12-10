@@ -49,7 +49,5 @@ public class Weapon : MonoBehaviour
         );
 
         bullet.linearVelocity = firePoint.forward * bulletSpeed;
-
-        Destroy(bullet.gameObject, 3.0f);
     }
 }
