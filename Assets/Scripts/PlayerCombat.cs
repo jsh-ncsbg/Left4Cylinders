@@ -28,7 +28,9 @@ public class PlayerCombat : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (fireAction.WasPressedThisFrame())
+        bool shouldFire = equippedWeapon.IsAutomatic ? fireAction.IsPressed() : fireAction.WasPressedThisFrame();
+
+        if (shouldFire)
         {
             equippedWeapon.Fire();
         }

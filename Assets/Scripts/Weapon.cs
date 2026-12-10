@@ -11,6 +11,15 @@ public class Weapon : MonoBehaviour
     [SerializeField]
     private float bulletSpeed = 20.0f;
 
+    [SerializeField]
+    private bool isAutomatic = false;
+
+    [SerializeField]
+    private float fireRate = 4.0f;
+
+    private float nextFireTime;
+
+    public bool IsAutomatic => isAutomatic;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,6 +35,13 @@ public class Weapon : MonoBehaviour
 
     public void Fire()
     {
+        if (Time.time < nextFireTime)
+        {
+            return;
+        }
+
+        nextFireTime = Time.time + 1f / fireRate;
+
         Rigidbody bullet = Instantiate(
             bulletPrefab,
             firePoint.position,
