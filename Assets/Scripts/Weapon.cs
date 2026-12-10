@@ -24,6 +24,9 @@ public class Weapon : MonoBehaviour
     [SerializeField]
     private float damage = 25f;
 
+    [SerializeField]
+    private MuzzleFlash muzzleFlash;
+
     public void Fire()
     {
         if (Time.time < nextFireTime)
@@ -38,6 +41,9 @@ public class Weapon : MonoBehaviour
             firePoint.position,
             firePoint.rotation
         );
+
+        // trigger muzzle flash
+        muzzleFlash?.Flash();
 
         bullet.GetComponent<Projectile>().Initialize(damage);
 
