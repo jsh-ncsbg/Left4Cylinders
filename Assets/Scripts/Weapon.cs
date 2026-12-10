@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Weapon : MonoBehaviour
 {
@@ -36,10 +37,12 @@ public class Weapon : MonoBehaviour
 
         nextFireTime = Time.time + 1f / fireRate;
 
+        Vector3 fireDirection = GetFireDirection();
+
         Rigidbody bullet = Instantiate(
             bulletPrefab,
             firePoint.position,
-            firePoint.rotation
+            Quaternion.LookRotation(fireDirection)
         );
 
         // trigger muzzle flash
@@ -47,6 +50,33 @@ public class Weapon : MonoBehaviour
 
         bullet.GetComponent<Projectile>().Initialize(damage);
 
-        bullet.linearVelocity = firePoint.forward * bulletSpeed;
+        bullet.linearVelocity = fireDirection * bulletSpeed;
+    }
+
+    private Vector3 GetFireDirection()
+    {
+        Camera aimCamera = Camera.main;
+        Mouse mouse = Mouse.current;
+
+        if (aimCamera == null || mouse == null)
+        {
+            return firePoint.forward;
+        }
+
+        Ray ray = aimCamera.ScreenPointToRay(mouse.position.ReadValue());
+        Plane aimPlane = new Plane(Vector3.up, firePoint.position);
+
+        if (aimPlane.Raycast(ray, out float distance))
+        {
+            Vector3 direction = ray.GetPoint(distance) - firePoint.position;
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude > 0.000001f)
+            {
+                return direction.normalized;
+            }
+        }
+
+        return firePoint.forward;
     }
 }
