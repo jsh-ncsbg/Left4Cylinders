@@ -11,9 +11,4 @@ public class MainMenuController : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(gameplayScene);
     }
-
-    public void Quit()
-    {
-        Application.Quit();
-    }
 }

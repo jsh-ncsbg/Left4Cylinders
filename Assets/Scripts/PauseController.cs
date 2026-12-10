@@ -9,6 +9,9 @@ public class PauseController : MonoBehaviour
     [SerializeField]
     private InputAction pauseAction;
 
+    [SerializeField]
+    private ExitConfirmation exitConfirmation;
+
     void OnEnable()
     {
         pauseAction.Enable();
@@ -24,6 +27,12 @@ public class PauseController : MonoBehaviour
     {
         if (!pauseAction.WasPressedThisFrame())
             return;
+
+        if (exitConfirmation != null && exitConfirmation.gameObject.activeSelf)
+        {
+            exitConfirmation.Hide();
+            return;
+        }
 
         switch (gameManager.State)
         {
