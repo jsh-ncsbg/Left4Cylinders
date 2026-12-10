@@ -134,7 +134,9 @@ GameObject:
   - component: {fileID: 44841352}
   - component: {fileID: 44841351}
   - component: {fileID: 44841357}
-  m_Layer: 6
+  - component: {fileID: 44841359}
+  - component: {fileID: 44841358}
+  m_Layer: 8
   m_Name: Zombie
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298,6 +300,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZmbMovement
   target: {fileID: 1905001301}
+--- !u!114 &44841358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44841350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20e73973176127340a5014bc24210bdd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieAttack
+  target: {fileID: 1905001306}
+  damage: 10
+  attackRange: 1.5
+  attackRate: 1
+--- !u!114 &44841359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44841350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adc80d1afccd95d43aaa46d35cff30b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &81870100
 GameObject:
   m_ObjectHideFlags: 0
@@ -6223,6 +6254,7 @@ GameObject:
   - component: {fileID: 1905001302}
   - component: {fileID: 1905001304}
   - component: {fileID: 1905001305}
+  - component: {fileID: 1905001306}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -6460,6 +6492,19 @@ MonoBehaviour:
       m_Flags: 0
     m_Flags: 0
     m_Priority: 0
+--- !u!114 &1905001306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1905001297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adc80d1afccd95d43aaa46d35cff30b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
 --- !u!1 &2080379292
 GameObject:
   m_ObjectHideFlags: 0
