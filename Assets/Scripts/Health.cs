@@ -7,7 +7,7 @@ public class Health : MonoBehaviour
 
     public float CurrentHealth { get; private set; }
     public float MaxHealth => maxHealth;
-    public bool isDead => CurrentHealth <= 0;
+    public bool IsDead => CurrentHealth <= 0;
 
     private void Awake()
     {
@@ -16,17 +16,20 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (isDead || damage <= 0)
+        if (IsDead || damage <= 0)
             return;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - damage);
 
-        if (isDead)
+        Debug.Log($"{gameObject.name} takes {damage}, HP: {CurrentHealth}/{maxHealth}");
+
+        if (IsDead)
             Die();
     }
 
     private void Die()
     {
+        Debug.Log($"{gameObject.name} died");
         Destroy(gameObject);
     }
 
