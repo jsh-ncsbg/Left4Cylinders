@@ -21,17 +21,8 @@ public class Weapon : MonoBehaviour
 
     public bool IsAutomatic => isAutomatic;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
+    [SerializeField]
+    private float damage = 25f;
 
     public void Fire()
     {
@@ -47,6 +38,8 @@ public class Weapon : MonoBehaviour
             firePoint.position,
             firePoint.rotation
         );
+
+        bullet.GetComponent<Projectile>().Initialize(damage);
 
         bullet.linearVelocity = firePoint.forward * bulletSpeed;
     }
