@@ -7944,6 +7944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   bulletPrefab: {fileID: 1786020134786421157, guid: 14d1d4a406d72034fa4073eb2dfa726b, type: 3}
   firePoint: {fileID: 833196037}
+  aimCamera: {fileID: 330585545}
   bulletSpeed: 50
   isAutomatic: 0
   fireRate: 5
@@ -9936,7 +9937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 940ea0ba9c5d83b449a2458ee2819a0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
-  mainCamera: {fileID: 330585545}
+  weapon: {fileID: 1483213018}
 --- !u!114 &1905001305
 MonoBehaviour:
   m_ObjectHideFlags: 0

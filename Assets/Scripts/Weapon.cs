@@ -10,6 +10,9 @@ public class Weapon : MonoBehaviour
     private Transform firePoint;
 
     [SerializeField]
+    private Camera aimCamera;
+
+    [SerializeField]
     private float bulletSpeed = 20.0f;
 
     [SerializeField]
@@ -27,6 +30,15 @@ public class Weapon : MonoBehaviour
 
     [SerializeField]
     private MuzzleFlash muzzleFlash;
+
+    private int enemyLayer;
+    private int aimRayMask;
+
+    private void Awake()
+    {
+        enemyLayer = LayerMask.NameToLayer("Enemy");
+        aimRayMask = LayerMask.GetMask("Enemy", "Environment", "Default");
+    }
 
     public void Fire()
     {
@@ -55,22 +67,9 @@ public class Weapon : MonoBehaviour
 
     private Vector3 GetFireDirection()
     {
-        Camera aimCamera = Camera.main;
-        Mouse mouse = Mouse.current;
-
-        if (aimCamera == null || mouse == null)
+        if (TryGetAimPoint(out Vector3 aimPoint))
         {
-            return firePoint.forward;
-        }
-
-        Ray ray = aimCamera.ScreenPointToRay(mouse.position.ReadValue());
-        Plane aimPlane = new Plane(Vector3.up, firePoint.position);
-
-        if (aimPlane.Raycast(ray, out float distance))
-        {
-            Vector3 direction = ray.GetPoint(distance) - firePoint.position;
-            direction.y = 0f;
-
+            Vector3 direction = aimPoint - firePoint.position;
             if (direction.sqrMagnitude > 0.000001f)
             {
                 return direction.normalized;
@@ -78,5 +77,33 @@ public class Weapon : MonoBehaviour
         }
 
         return firePoint.forward;
+    }
+
+    internal bool TryGetAimPoint(out Vector3 aimPoint)
+    {
+        Camera camera = aimCamera != null ? aimCamera : Camera.main;
+        Mouse mouse = Mouse.current;
+        aimPoint = default;
+        if (camera == null || mouse == null || firePoint == null)
+        {
+            return false;
+        }
+
+        Ray ray = camera.ScreenPointToRay(mouse.position.ReadValue());
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, aimRayMask, QueryTriggerInteraction.Ignore) &&
+            hit.collider.gameObject.layer == enemyLayer)
+        {
+            aimPoint = hit.point;
+            return true;
+        }
+
+        Plane aimPlane = new Plane(Vector3.up, firePoint.position);
+        if (!aimPlane.Raycast(ray, out float distance))
+        {
+            return false;
+        }
+
+        aimPoint = ray.GetPoint(distance);
+        return true;
     }
 }
