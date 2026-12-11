@@ -154,3 +154,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   lifetime: 3
+  bloodImpactPrefab: {fileID: 1387041249, guid: 2375c0216c7a46b791942efc50076ff6, type: 3}

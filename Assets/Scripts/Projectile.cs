@@ -1,10 +1,14 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Projectile : MonoBehaviour
 {
+    private const float BloodSurfaceOffset = 0.05f;
+
     [SerializeField]
     private float lifetime = 3.0f;
+
+    [SerializeField]
+    private BloodImpact bloodImpactPrefab;
 
     private float damage;
 
@@ -23,6 +27,19 @@ public class Projectile : MonoBehaviour
     {
         if (collision.collider.GetComponentInParent<Health>() is Health health)
         {
+            if (bloodImpactPrefab != null &&
+                health.gameObject.layer == LayerMask.NameToLayer("Enemy") &&
+                collision.contactCount > 0)
+            {
+                ContactPoint contact = collision.GetContact(0);
+                BloodImpact impact = Instantiate(
+                    bloodImpactPrefab,
+                    contact.point + contact.normal * BloodSurfaceOffset,
+                    Quaternion.LookRotation(contact.normal)
+                );
+                impact.Follow(collision.collider.transform);
+            }
+
             health.TakeDamage(damage);
         }
 
