@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
@@ -11,11 +12,25 @@ public class MenuController : MonoBehaviour
     [SerializeField]
     private GameObject gameOverMenu;
 
+    [SerializeField]
+    private SettingsMenuController settingsMenu;
+
+    [SerializeField]
+    private Button resumeButton;
+
     void Update()
     {
-        pauseMenu.SetActive(
-            gameManager.State == GameState.Paused
-        );
+        bool isPaused = gameManager.State == GameState.Paused;
+
+        if (!isPaused && settingsMenu != null && settingsMenu.IsOpen)
+            settingsMenu.gameObject.SetActive(false);
+
+        bool showPauseMenu = isPaused && (settingsMenu == null || !settingsMenu.IsOpen);
+        bool selectResume = showPauseMenu && !pauseMenu.activeSelf;
+        pauseMenu.SetActive(showPauseMenu);
+
+        if (selectResume && resumeButton != null)
+            resumeButton.Select();
 
         gameOverMenu.SetActive(
             gameManager.State == GameState.GameOver

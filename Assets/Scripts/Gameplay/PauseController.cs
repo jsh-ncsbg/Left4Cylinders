@@ -12,6 +12,9 @@ public class PauseController : MonoBehaviour
     [SerializeField]
     private ExitConfirmation exitConfirmation;
 
+    [SerializeField]
+    private SettingsMenuController settingsMenu;
+
     void OnEnable()
     {
         pauseAction.Enable();
@@ -31,6 +34,12 @@ public class PauseController : MonoBehaviour
         if (exitConfirmation != null && exitConfirmation.gameObject.activeSelf)
         {
             exitConfirmation.Hide();
+            return;
+        }
+
+        if (settingsMenu != null && settingsMenu.IsOpen)
+        {
+            settingsMenu.Hide();
             return;
         }
 
