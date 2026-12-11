@@ -9935,7 +9935,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 940ea0ba9c5d83b449a2458ee2819a0e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
   mainCamera: {fileID: 330585545}
 --- !u!114 &1905001305
 MonoBehaviour:
